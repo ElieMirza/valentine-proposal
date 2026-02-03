@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 💕</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sound Effects -->
+    <audio id="woosh-sound" preload="auto">
+        <source src="https://cdn.freesound.org/previews/319/319590_5260872-lq.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="boing-sound" preload="auto">
+        <source src="https://cdn.freesound.org/previews/361/361230_6573906-lq.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="victory-sound" preload="auto">
+        <source src="https://cdn.freesound.org/previews/320/320655_5260872-lq.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="question-page">
+        <div class="hearts-bg"></div>
+        <h1 class="title">Pouli, will you be my valentine?</h1>
+        <div class="heart-decoration">💕</div>
+        
+        <!-- Shame Counter -->
+        <div class="shame-counter" id="shame-counter">
+            <p>Times you've tried to reject your loving husband: <span id="reject-count">0</span></p>
+            <p class="leaderboard" id="leaderboard"></p>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="btn yes-btn" id="yes-btn" onclick="sayYes()">Yes! 💖</button>
+            <button class="btn no-btn" id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="celebration-page">
+        <h1 class="celebration-title">YAAAY! 🎉💖🎉</h1>
+        <p class="celebration-text">
+            She said YES! 
+            <br><br>
+            (Not like you had much of a choice anyway... 😏)
+        </p>
+        <div class="gif-container">
+            <img src="us-gif.gif" alt="Us!" class="celebration-gif">
+        </div>
+        <p class="love-text">I love you, 3omri! ❤️</p>
+        <p class="rejection-stats" id="final-stats"></p>
+        <div class="floating-hearts">
+            <span class="floating-heart">💕</span>
+            <span class="floating-heart">💖</span>
+            <span class="floating-heart">💗</span>
+            <span class="floating-heart">💓</span>
+            <span class="floating-heart">💝</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
