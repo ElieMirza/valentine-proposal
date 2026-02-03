@@ -37,25 +37,32 @@ function moveNoButton() {
     // Update shame counter
     updateShameCounter();
     
-    // Get viewport dimensions with some padding
-    const padding = 100;
-    const maxX = window.innerWidth - noButton.offsetWidth - padding;
-    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+    // Keep the button within a central area (not too far from center)
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const maxDistance = 150; // Maximum distance from center
     
-    // Generate random position
-    let newX = Math.random() * maxX + padding / 2;
-    let newY = Math.random() * maxY + padding / 2;
+    // Generate random position within the central area
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = Math.random() * maxDistance;
+    let newX = centerX + Math.cos(angle) * distance - noButton.offsetWidth / 2;
+    let newY = centerY + Math.sin(angle) * distance - noButton.offsetHeight / 2;
     
     // Make sure it doesn't overlap with the yes button
     const yesRect = yesButton.getBoundingClientRect();
+    let attempts = 0;
     while (
         newX < yesRect.right + 50 && 
         newX + noButton.offsetWidth > yesRect.left - 50 &&
         newY < yesRect.bottom + 50 && 
-        newY + noButton.offsetHeight > yesRect.top - 50
+        newY + noButton.offsetHeight > yesRect.top - 50 &&
+        attempts < 20
     ) {
-        newX = Math.random() * maxX + padding / 2;
-        newY = Math.random() * maxY + padding / 2;
+        const newAngle = Math.random() * 2 * Math.PI;
+        const newDist = Math.random() * maxDistance;
+        newX = centerX + Math.cos(newAngle) * newDist - noButton.offsetWidth / 2;
+        newY = centerY + Math.sin(newAngle) * newDist - noButton.offsetHeight / 2;
+        attempts++;
     }
     
     // Move the no button
